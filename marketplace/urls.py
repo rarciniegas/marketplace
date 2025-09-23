@@ -25,6 +25,8 @@ urlpatterns = [
     path("accounts/", include("accounts.urls")),
     path("accounts/", include("django.contrib.auth.urls")),
     path("", include("pages.urls")),
+    path('listings/', include('listings.urls')),
+
 ]
 
 if settings.DEBUG:

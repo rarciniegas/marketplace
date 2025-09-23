@@ -1,5 +1,5 @@
 from django.db import models
-from django.contrib.auth.models import User
+from django.conf import settings  # this points to your custom user model
 
 
 class Item(models.Model):
@@ -28,15 +28,19 @@ class Item(models.Model):
     ]
     category = models.CharField(max_length=50, choices=CATEGORY_CHOICES)
 
-    # Link to user who created the item
-    user = models.CharField(max_length=250)
+    # Proper relation to custom user model
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,   # points to accounts.CustomUser
+        on_delete=models.CASCADE,
+        related_name="items"
+    )
 
     item_condition = models.IntegerField()
 
     created_at = models.DateTimeField(auto_now_add=True)
 
-    # NEW: Photo field for the item
+    # Photo field for the item
     photo = models.ImageField(upload_to="item_photos/", blank=True, null=True)
 
     def __str__(self):
-        return f"{self.item_name} ({self.user.username})"
+        return f"{self.item_name} (by {self.user.username})"
